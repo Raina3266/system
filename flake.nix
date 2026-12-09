@@ -1,6 +1,11 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Hold only WeChat at the installed build until nixpkgs#599986 is fixed.
+    nixpkgs-wechat = {
+      url = "github:nixos/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+      flake = false;
+    };
     nixGL.url = "github:nix-community/nixGL";
 
     astal = {

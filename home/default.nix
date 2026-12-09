@@ -3,6 +3,12 @@
   inputs,
   ...
 }:
+let
+  wechatPkgs = import inputs.nixpkgs-wechat {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   imports = [
     ../niri
@@ -32,7 +38,7 @@
 
     # communication
     discord
-    wechat
+    wechatPkgs.wechat
     qq
     whatsie
     telegram-desktop

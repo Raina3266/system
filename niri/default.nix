@@ -21,7 +21,8 @@ let
       qtQmlPath = qt: "${profileDirectory}/${qt.qtbase.qtQmlPrefix}";
     in
     {
-      QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+      # qt6ct also accepts "qt5ct"; both versions delegate file dialogs to the portal.
+      QT_QPA_PLATFORMTHEME = "qt5ct";
       QT_STYLE_OVERRIDE = "kvantum";
       GTK_USE_PORTAL = "1";
       QT_PLUGIN_PATH = "${qtPluginPath pkgs.qt5}:${qtPluginPath pkgs.qt6}";

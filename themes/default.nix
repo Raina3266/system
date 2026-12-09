@@ -140,6 +140,19 @@ in
       kwriteconfig = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
       kdeConfigHome = config.xdg.configHome;
 
+      # Set text size independently of icons, retaining KDE-backed portal dialogs.
+      qtFontConfig = ''
+        [Appearance]
+        style=kvantum
+        custom_palette=false
+        icon_theme=Daemon-Icons
+        standard_dialogs=xdgdesktopportal
+
+        [Fonts]
+        general="Noto Sans,12"
+        fixed="JetBrainsMono Nerd Font,12"
+      '';
+
       # Libadwaita owns its widget geometry, and Daemon's older Breeze GTK 4 sheet
       # would override it at user priority and break modern dialogs. Import only
       # the generated state/structure patch and semantic colours.
@@ -205,6 +218,8 @@ in
       home.packages = with pkgs; [
         libsForQt5.qtstyleplugin-kvantum
         qt6Packages.qtstyleplugin-kvantum
+        libsForQt5.qt5ct
+        qt6Packages.qt6ct
 
         # Daemon-Icons declares Inherits=breeze-dark,Adwaita,hicolor (patched in
         # daemonPatched above), so both fallbacks must be reachable or GTK
@@ -223,6 +238,8 @@ in
       # its selection file are both managed so System Settings cannot leave an old
       # Kvantum theme active.
       xdg.configFile = {
+        "qt5ct/qt5ct.conf".text = qtFontConfig;
+        "qt6ct/qt6ct.conf".text = qtFontConfig;
         "gtk-3.0/gtk.css".text = ''
           @import url("${daemonPatched}/share/themes/Daemon-2.0/gtk-3.0/gtk.css");
         '';
