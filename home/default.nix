@@ -57,6 +57,8 @@ in
     pavucontrol
     onlyoffice-desktopeditors
     clash-verge-rev
+    proton-vpn
+    scantailor-advanced
 
     # Qt/Kde based.
     qdirstat
